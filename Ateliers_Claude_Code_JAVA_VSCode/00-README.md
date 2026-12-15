@@ -2,7 +2,7 @@
 
 **Auteur : DR.Ing.Maher HENI**
 
-Ce parcours reprend les ateliers 1 à 7 des labs GitHub Copilot, réalisés avec **Claude Code** dans Visual Studio Code, et ajoute un **Atelier 8** consacré à la construction d'un workflow d'agents.
+Ce parcours est destiné pour les participants qui veulent améliorer leurs capacités de développement avec l'IA.
 
 ## Matériel et prérequis
 
