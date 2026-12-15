@@ -34,7 +34,7 @@ Ce parcours propose 8 ateliers guidés avec **Claude Code** dans Visual Studio C
 
 ## Droits d'auteur
 
-Ce support est la propriété de DR.Ing.Maher HENI. Toute reproduction, diffusion ou modification, totale ou partielle, sans autorisation écrite préalable de l'auteur est interdite. Le code généré par l'IA doit être utilisé dans le respect des licences applicables et des politiques de votre organisation.
+Ce support est la propriété de DR.Ing.Maher HENI. Toute reproduction, diffusion ou modification, totale ou partielle, sans autorisation écrite préalable de l'auteur est interdite. 
 
 ## Atelier 0 : mise en route
 
