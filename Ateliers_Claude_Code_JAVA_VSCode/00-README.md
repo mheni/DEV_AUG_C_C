@@ -34,7 +34,7 @@ Ce parcours est destiné pour les participants qui veulent améliorer leurs capa
 
 ## Droits d'auteur
 
-Ce support est la propriété de DR.Ing.Maher HENI. Toute reproduction, diffusion ou modification, totale ou partielle, sans autorisation écrite préalable de l'auteur est interdite. Le code généré par l'IA doit être utilisé dans le respect des licences applicables et des politiques de votre organisation.
+Ce support est la propriété de DR.Ing.Maher HENI. Toute reproduction, diffusion ou modification, totale ou partielle, sans autorisation écrite préalable de l'auteur est interdite.
 
 ## Atelier 0 recommandé : mise en route de Claude Code
 
