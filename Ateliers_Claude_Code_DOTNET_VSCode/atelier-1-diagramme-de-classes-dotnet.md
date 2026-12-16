@@ -11,7 +11,7 @@
 ## Le diagramme
 
 Le fichier `diagramme_classes_bibliotheque.png` est fourni avec cet atelier. Il représente 17 classes et interfaces et 3 énumérations, avec leurs relations.
-![Uploading image.png…]()
+![Diagramme de classes de la bibliothèque](diagramme_classes_bibliotheque.png)
 
 
 
