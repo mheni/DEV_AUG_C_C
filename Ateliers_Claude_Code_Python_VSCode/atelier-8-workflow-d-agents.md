@@ -27,11 +27,20 @@ spec-writer -> implementer -> unit-tester -> security-reviewer -> reviewer
 
 ## Partie 1 - Préparer le projet
 
-Reprenez `library-management` (Atelier 1) avec `CLAUDE.md`, et copiez `unit-tester` (Atelier 2) et `security-reviewer` (Atelier 3) dans `.claude/agents/`.
+1. Ouvrez le dossier `library-management` de l'Atelier 1 : **File > Open Folder**.
+2. Cliquez sur **Terminal > New Terminal** et créez les dossiers :
+
+```bash
+mkdir -p .claude/agents .claude/commands docs/specs
+```
+
+3. Copiez-y `unit-tester.md` (Atelier 2) et `security-reviewer.md` (Atelier 3) dans `.claude/agents/`.
 
 ## Partie 2 - Créer les agents manquants
 
-`.claude/agents/spec-writer.md` :
+Dans l'explorateur VS Code, créez les trois fichiers suivants dans `.claude/agents/`.
+
+`spec-writer.md` :
 
 ```markdown
 ---
@@ -43,7 +52,7 @@ Tu rédiges une spécification dans docs/specs/<nom>.md : objectif, règles mét
 critères d'acceptation numérotés, modules concernés. Tu ne modifies aucun code.
 ```
 
-`.claude/agents/implementer.md` :
+`implementer.md` :
 
 ```markdown
 ---
@@ -51,12 +60,11 @@ name: implementer
 description: Implémente une fonctionnalité Python à partir d'une spécification existante dans docs/specs. À utiliser après spec-writer.
 tools: Read, Grep, Glob, Edit, Write, Bash
 ---
-Tu lis la spécification indiquée, tu implémentes uniquement ce qu'elle demande en suivant CLAUDE.md
-(annotations de type, docstrings, PEP 8), tu vérifies la syntaxe avec python -m compileall -q src
-et tu résumes les fichiers modifiés. Tu n'écris pas de tests.
+Tu lis la spécification indiquée, tu implémentes uniquement ce qu'elle demande en suivant CLAUDE.md (annotations de type, docstrings, PEP 8),
+tu vérifies la syntaxe avec python -m compileall -q src et tu résumes les fichiers modifiés. Tu n'écris pas de tests.
 ```
 
-`.claude/agents/reviewer.md` :
+`reviewer.md` :
 
 ```markdown
 ---
@@ -70,11 +78,11 @@ Signale uniquement les écarts qui touchent la correction. Ignore le style.
 
 **Explication :** `spec-writer` écrit mais ne lance pas de commandes ; `reviewer` est en lecture seule ; `implementer` code mais ne teste pas. Cette séparation évite qu'un agent valide son propre travail.
 
-Vérifiez avec `/agents` que les cinq agents sont listés.
+Tapez `/agents` dans Claude Code : les cinq agents doivent être listés.
 
 ## Partie 3 - Commande d'orchestration
 
-`.claude/commands/feature.md` :
+Créez `.claude/commands/feature.md` :
 
 ```markdown
 ---
@@ -86,7 +94,7 @@ Déroule ces étapes dans l'ordre, avec le sous-agent indiqué :
 1. spec-writer : écrire la spécification dans docs/specs.
 2. Montre-moi la spécification et attends ma validation avant de continuer.
 3. implementer : implémenter la spécification.
-4. unit-tester : générer les tests de la fonctionnalité et exécuter pytest -q.
+4. unit-tester : écrire les tests de la fonctionnalité et exécuter pytest -q.
 5. security-reviewer : relire les fichiers modifiés.
 6. reviewer : comparer le code à la spécification.
 7. Termine par une synthèse : fichiers modifiés, résultat des tests, risques restants, points à décider.
@@ -97,6 +105,8 @@ Si une étape échoue, corrige ou demande-moi une décision avant de poursuivre.
 
 ## Partie 4 - Exécuter le workflow
 
+Dans la zone de saisie de Claude Code, tapez :
+
 ```text
 /feature Ajouter des frais de retard : 0,50 par jour de retard, plafonnés à 20, calculés au retour d'un livre emprunté
 ```
@@ -105,7 +115,7 @@ Si une étape échoue, corrige ou demande-moi une décision avant de poursuivre.
 
 ## Partie 5 - Hook de contrôle automatique
 
-`.claude/settings.json` :
+Créez `.claude/settings.json` :
 
 ```json
 {
@@ -138,6 +148,8 @@ Relis .claude/agents/reviewer.md et propose une version plus précise : format d
 ```
 
 ## Partie 7 - Partager le workflow
+
+**Terminal > New Terminal**, puis :
 
 ```bash
 git add .claude docs CLAUDE.md

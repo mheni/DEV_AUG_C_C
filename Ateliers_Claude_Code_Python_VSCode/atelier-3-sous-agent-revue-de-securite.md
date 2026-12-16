@@ -3,7 +3,7 @@
 ## Objectifs
 
 - Créer un sous-agent d'analyse de sécurité **en lecture seule**.
-- Détecter secrets codés en dur, injection SQL, accès fichier non maîtrisé, désérialisation dangereuse et dépendances obsolètes.
+- Détecter secrets en dur, injection SQL, accès fichier non maîtrisé, désérialisation dangereuse et dépendances obsolètes.
 - Corriger de façon guidée et produire un rapport.
 
 ## Concept clé : la restriction d'outils
@@ -12,12 +12,19 @@ Un sous-agent limité à `Read, Grep, Glob` **ne peut pas modifier** le projet :
 
 ## Partie 1 - Projet volontairement vulnérable (usage pédagogique uniquement)
 
+1. Dans VS Code, cliquez sur **Terminal > New Terminal**. Dans le nouveau terminal, tapez :
+
 ```bash
-mkdir security-review-lab && cd security-review-lab
+mkdir security-review-lab
+cd security-review-lab
 git init
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate
 code .
 ```
+
+2. Une nouvelle fenêtre VS Code s'ouvre sur le dossier. Cliquez sur **Terminal > New Terminal** : le terminal s'ouvre à la racine du projet.
+3. Envoyez à Claude :
 
 ```text
 Crée un petit projet Python de démonstration, volontairement vulnérable, pour un exercice de revue :
@@ -27,11 +34,16 @@ Crée un petit projet Python de démonstration, volontairement vulnérable, pour
 Ajoute en tête de app.py un commentaire : « Code volontairement vulnérable - exercice uniquement ».
 ```
 
-Committez : `git add . && git commit -m "Application vulnérable de démonstration"`.
+4. Faites un commit : **Terminal > New Terminal**, puis
+
+```bash
+git add .
+git commit -m "Application vulnérable de démonstration"
+```
 
 ## Partie 2 - Créer le sous-agent
 
-`.claude/agents/security-reviewer.md` :
+Créez `.claude/agents/security-reviewer.md` : tapez `/agents` puis **Create new agent**, ou créez le fichier à la main dans l'explorateur de VS Code.
 
 ```markdown
 ---
@@ -42,11 +54,11 @@ tools: Read, Grep, Glob
 Tu es un ingénieur sécurité applicative intégré à l'équipe Python. Tu analyses sans modifier.
 
 Cherche en priorité :
-- injections (SQL, commandes shell, subprocess avec shell=True), eval/exec ;
+- injections (SQL, commandes) ;
 - path traversal et accès fichier basé sur une entrée utilisateur ;
 - secrets codés en dur (mots de passe, clés, jetons, chaînes de connexion) ;
 - désérialisation dangereuse (pickle, yaml.load sans SafeLoader) ;
-- dépendances anciennes ou à vulnérabilités connues dans requirements.txt ou pyproject.toml ;
+- dépendances anciennes ou à vulnérabilités connues dans requirements.txt ;
 - validation des entrées et gestion des erreurs.
 
 Format de réponse :
@@ -61,11 +73,10 @@ Format de réponse :
 ## Partie 3 - Lancer la revue
 
 ```text
-Utilise le sous-agent security-reviewer pour analyser tout le projet : code et dépendances.
-Classe les constats par catégorie et par niveau de risque.
+Utilise le sous-agent security-reviewer pour analyser tout le projet : code et dépendances. Classe les constats par catégorie et par niveau de risque.
 ```
 
-Résultat attendu : mot de passe codé en dur, injection SQL, accès fichier non validé, `yaml.load` dangereux et dépendances anciennes.
+Résultat attendu : mot de passe en dur, injection SQL, accès fichier non validé, et dépendances anciennes.
 
 ## Partie 4 - Corriger dans la conversation principale
 
@@ -78,11 +89,17 @@ Corrige app.py d'après le rapport :
 Montre-moi le diff.
 ```
 
-Relisez le diff avant d'accepter.
+Relisez le diff avant de cliquer sur **Accept**.
+
+Auditez ensuite les dépendances. **Terminal > New Terminal**, puis :
+
+```bash
+pip install pip-audit
+pip-audit -r requirements.txt
+```
 
 ```text
-Propose des versions plus récentes de requests et PyYAML et explique pourquoi elles sont préférables.
-Explique-moi comment auditer les dépendances avec l'outil pip-audit, puis lance-le si je l'approuve.
+Voici la sortie de pip-audit. Explique les risques et propose des versions plus récentes de requests et PyYAML.
 ```
 
 ## Partie 5 - Vérifier
@@ -94,8 +111,7 @@ Relance security-reviewer sur le projet corrigé et compare avec le premier rapp
 ## Partie 6 - Rapport final
 
 ```text
-Produis SECURITY_REPORT.md : posture globale, constats par catégorie, risque, remédiations et prochaines étapes DevSecOps
-(pip-audit en CI, analyse statique avec bandit, détection de secrets).
+Rédige SECURITY_REPORT.md : posture globale, constats par catégorie, risque, remédiations et prochaines étapes DevSecOps (pip-audit en CI, analyse statique avec bandit, détection de secrets).
 ```
 
 ## Points de contrôle
