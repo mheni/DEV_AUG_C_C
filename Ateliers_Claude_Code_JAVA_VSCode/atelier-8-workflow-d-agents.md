@@ -16,15 +16,6 @@
 - **Hooks** : commandes exécutées automatiquement à des moments précis, configurées dans `.claude/settings.json`.
 - **Non-régression** : le projet a déjà des tests (unitaires, paramétrés, avec mocks, scénario de bout en bout). Une nouvelle fonctionnalité n'est terminée que si **tous** ces tests passent encore.
 
-## Ce qui change par rapport à la version précédente de l'atelier
-
-| Avant | Maintenant |
-|---|---|
-| Fonctionnalité « frais de retard » | Les amendes existent déjà dans le projet (`StandardFineCalculator`, 0,20 par jour, plafond 10,00). La fonctionnalité devient le **rappel d'échéance**, une relation présente sur le diagramme (`Loan` → `Notifier`) mais jamais implémentée |
-| Agents génériques | Agents qui connaissent le diagramme, les règles métier, les packages et les conventions du projet |
-| Tests de la seule fonctionnalité | Tests de la fonctionnalité **et** suite complète de non-régression |
-| Pas de suivi du diagramme | `docs/DIAGRAMME.md` est mis à jour et le reviewer contrôle l'écart avec le diagramme |
-| Seconde évolution : remise pour les membres | Seconde évolution : **amende progressive**, un nouveau `FineCalculator` (piste « pour aller plus loin » de l'Atelier 1) |
 
 ## Scénario
 
